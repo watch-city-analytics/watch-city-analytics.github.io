@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Property search · Watch City Analytics</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b4a50">
+<style>
+:root{color-scheme:dark;--bg:#15191d;--ink:#e9edf0;--mut:#9aa7b2;--line:#2c343b;--brick:#e0684f;--teal:#3fc1c9;--card:#1d2328;--warn:#f0b04a;--navh:52px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:calc(var(--navh) + 8px);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance}
+a{color:var(--teal)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:#0b4a50;color:#fff;padding:clamp(22px,4vw,44px) 0}
+.kick{color:#d4f1f3;font-size:15px}
+h1{font-size:clamp(30px,5vw,44px);margin:4px 0 8px;color:#fff}
+.lede{max-width:64ch;color:#e4f6f7;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.kpi span{font-size:13.5px;color:#d4f1f3}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-top:4px;padding-bottom:4px}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:8px}
+nav a:hover{background:var(--card)}
+section{padding:clamp(22px,4vw,44px) 0}
+section:nth-of-type(even){background:var(--card)}
+section:nth-of-type(even) .card{background:var(--bg)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.sub{color:var(--mut);font-size:15.5px;margin-bottom:14px;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+a.card:hover,a.card:focus-visible{border-color:var(--teal)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.nm{font-weight:700;font-size:17.5px;line-height:1.25;color:var(--ink)}
+.mt{color:var(--mut);font-size:14.5px}
+.why{font-size:15px;margin-top:6px;color:var(--ink);opacity:.92}
+.badge{flex:none;display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.b-Pursue{background:#0f7f86}.b-Negotiate{background:#9a5b00}.b-Pass{background:#4b555e}
+.nums{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.nums b{color:var(--teal)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:4px}
+.auc{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}
+.date{border:1px solid var(--line);background:#0b4a50;border-radius:10px;padding:8px;text-align:center;color:#d4f1f3;font-weight:700;line-height:1.2}
+.date b{display:block;font:700 28px/1 "Archivo Narrow",Archivo,sans-serif;color:#fff}
+.date span{font-size:12.5px;display:block;font-weight:600}
+.soon{color:var(--warn);font-weight:700}
+.dash .bar{display:flex;height:8px;border-radius:5px;overflow:hidden;margin:10px 0 6px;background:var(--line)}
+.dash .bar i{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;margin:6px 0 12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 13px;min-height:40px;font:600 15px Archivo,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:#0b1215;border-color:var(--teal)}
+select{font:600 15px Archivo,system-ui,sans-serif;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.list{display:grid;gap:10px}
+.count{font-size:15px;color:var(--mut);margin-bottom:8px}
+footer{color:var(--mut);font-size:13.5px;padding:24px 0 40px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.auc{grid-template-columns:72px 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kick">Stamos Group &amp; MJP Realty · tiger team due diligence</p>
+<h1>Property search</h1>
+<p class="lede">Every property the team underwrote across Boston and southern Maine, the auctions coming up, and the six dashboards behind them. Updated every Thursday morning.</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<nav><div class="wrap"><a href="#picks">Top picks</a><a href="#auctions">Auctions</a><a href="#dashboards">Dashboards</a><a href="#all">All properties</a></div></nav>
+<main class="wrap">
+<section id="picks"><h2>Top picks</h2><p class="sub">Every property the team says to pursue, best return first. Tap one to open its full write-up.</p><div class="grid" id="picklist"></div></section>
+<section id="auctions"><h2>Auction calendar</h2><p class="sub">Foreclosure and bank auctions on the dashboards. Dates move often: confirm with the auctioneer the day before. The team never bids or registers for you.</p><div class="list" id="auclist"></div><p class="sub" id="nodate" style="margin-top:12px"></p></section>
+<section id="dashboards"><h2>The six dashboards</h2><p class="sub">Full due diligence for each property: owners, taxes, legal and flood risk, insurance, maps and next steps.</p><div class="grid" id="dashlist"></div></section>
+<section id="all"><h2>All properties</h2><p class="sub">Filter and sort everything on the six dashboards.</p>
+<div class="filters">
+<div class="chips" data-f="r"><button class="chip" data-v="">All areas</button><button class="chip" data-v="Boston">Boston</button><button class="chip" data-v="Maine">Maine</button></div>
+<div class="chips" data-f="t"><button class="chip" data-v="">All types</button><button class="chip" data-v="Residential">Residential</button><button class="chip" data-v="Multi-family">Multi-family</button><button class="chip" data-v="Commercial">Commercial</button></div>
+<div class="chips" data-f="v"><button class="chip" data-v="">Any verdict</button><button class="chip" data-v="Pursue">Pursue</button><button class="chip" data-v="Negotiate">Negotiate</button><button class="chip" data-v="Pass">Pass</button></div>
+<label><span class="mt">Sort </span><select id="sort"><option value="cap">Best return</option><option value="lo">Lowest price</option><option value="hi">Highest price</option></select></label>
+</div>
+<p class="count" id="count"></p><div class="list" id="alllist"></div></section>
+</main>
+<footer><div class="wrap">Return is the team's net operating income ÷ asking price. All figures are the team's estimates, not appraisals or offers. Confirm everything with leases, documents, an inspection and a title exam before acting.<span id="upd"></span></div></footer>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const m=v=>v==null?'':v>=1e6?'$'+(v/1e6).toFixed(2).replace(/0$/,'')+'M':'$'+Math.round(v/1e3)+'K';
+const DN=Object.fromEntries(D.dashes.map(d=>[d.k,d]));
+const now=new Date();
+const up=D.auctions.filter(a=>new Date(a.at+(a.at.length>10?'':'T23:59'))>=new Date(now.getTime()-864e5*4)).sort((a,b)=>a.at.localeCompare(b.at));
+const days=a=>Math.ceil((new Date(a.at)-now)/864e5);
+const P=D.props.filter(p=>p.v==='Pursue').sort((a,b)=>(b.cap||0)-(a.cap||0));
+const in30=up.filter(a=>days(a)<=30).length;
+$('kpis').innerHTML=[[D.props.length,'properties underwritten'],[P.length,'to pursue'],[D.props.filter(p=>p.v==='Negotiate').length,'worth an offer'],[in30,'auctions in 30 days']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+const card=p=>`<a class="card" href="${p.href}" target="_blank" rel="noopener"><div class="row"><div><div class="nm">${esc(p.name)}</div><div class="mt">${esc(p.town)} · ${esc(p.desc)}</div></div><span class="badge b-${p.v}">${esc(p.vt)}</span></div>
+<div class="nums">${p.price?`<span>Ask <b>${m(p.price)}</b></span>`:''}${p.cap!=null?`<span>Return <b>${p.cap}%</b></span>`:''}${p.tgt?`<span>Target <b>${esc(p.tgt)}</b></span>`:''}</div>
+<p class="why">${esc(p.why)}</p><p style="margin-top:8px"><span class="tag">${p.r}</span><span class="tag">${esc(DN[p.d].kind)}</span></p></a>`;
+$('picklist').innerHTML=P.map(card).join('');
+const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+$('auclist').innerHTML=up.map(a=>{const d=new Date(a.at.length>10?a.at:a.at+'T12:00'),n=days(a);
+return `<a class="card auc" href="${a.href}" target="_blank" rel="noopener"><div class="date">${mo[d.getMonth()]}<b>${d.getDate()}</b><span>${n<=0?'now':n===1?'tomorrow':'in '+n+' days'}</span></div>
+<div><div class="row"><div class="nm">${esc(a.name)}</div><span class="badge ${a.call==='Pursue'?'b-Pursue':a.call==='Look'||a.call==='Negotiate'?'b-Negotiate':'b-Pass'}">${esc(a.call)}</span></div>
+<div class="mt">${esc(a.when)}${n<=7&&n>=0?' · <span class="soon">this week</span>':''}</div><p class="why">${esc(a.what)}</p><p class="mt" style="margin-top:4px">${esc(a.dash)}</p></div></a>`}).join('')||'<p>No upcoming auctions on the dashboards.</p>';
+$('nodate').innerHTML='<b>Date not posted yet:</b> '+D.nodate.map(x=>`<a href="${x.href}" target="_blank" rel="noopener">${esc(x.name)}</a> (${esc(x.what)})`).join(' · ');
+$('dashlist').innerHTML=D.dashes.map(d=>{const X=d.n-d.P-d.N;return `<a class="card dash" href="${d.url}" target="_blank" rel="noopener"><div class="row"><div><div class="nm">${esc(d.title)}</div><div class="mt">${esc(d.scope)}</div></div><span class="badge b-Pass">${d.n} properties</span></div>
+<div class="bar" aria-hidden="true"><i style="width:${d.P/d.n*100}%;background:#0f7f86"></i><i style="width:${d.N/d.n*100}%;background:#9a5b00"></i><i style="width:${X/d.n*100}%;background:#4b555e"></i></div>
+<div class="mt">${d.P} pursue · ${d.N} negotiate · ${X} pass &nbsp;<b style="color:var(--teal)">Open ↗</b></div></a>`}).join('');
+const F={r:'',t:'',v:''};
+const draw=()=>{const s=$('sort').value;let L=D.props.filter(p=>(!F.r||p.r===F.r)&&(!F.t||DN[p.d].kind===F.t)&&(!F.v||p.v===F.v));
+L.sort(s==='cap'?(a,b)=>(b.cap??-1)-(a.cap??-1):s==='lo'?(a,b)=>(a.price??9e9)-(b.price??9e9):(a,b)=>(b.price??0)-(a.price??0));
+$('count').textContent=L.length+' of '+D.props.length+' properties';$('alllist').innerHTML=L.map(card).join('');
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v===F[g.dataset.f]))))};
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;F[g.dataset.f]=c.dataset.v;draw()}));
+$('sort').addEventListener('change',draw);draw();
+const u=new Date(D.updated+'T12:00');$('upd').textContent=' Last updated '+mo[u.getMonth()]+' '+u.getDate()+', '+u.getFullYear()+'.';
+</script>
+</body>
+</html>
